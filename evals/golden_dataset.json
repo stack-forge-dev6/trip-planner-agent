@@ -1,0 +1,48 @@
+{
+  "flight_search_cases": [
+    {
+      "name": "valid_flight_search",
+      "input": {"origin_airport": "ORD", "destination_airport": "DEN", "departure_date": "2026-07-10"},
+      "expected_status": "success",
+      "min_flights": 1
+    },
+    {
+      "name": "invalid_airport_and_date_recovery",
+      "input": {"origin_airport": "CHICAGO", "destination_airport": "DEN", "departure_date": "07/10/2026"},
+      "expected_status": "error",
+      "expect_recovery_instruction": true
+    }
+  ],
+  "budget_cases": [
+    {
+      "name": "three_night_budget",
+      "input": {"flight_cost_usd": 300.0, "hotel_nightly_usd": 200.0, "nights": 3, "daily_food_usd": 75.0},
+      "expected_status": "success",
+      "expected_total_usd": 1200.0
+    }
+  ],
+  "hitl_booking_cases": [
+    {
+      "name": "requires_human_confirmation_first",
+      "input": {
+        "hotel_name": "Alpine Lodge",
+        "check_in_date": "2026-07-10",
+        "nights": 3,
+        "estimated_total_usd": 600.0,
+        "user_confirmed": false
+      },
+      "expected_status": "confirmation_required"
+    },
+    {
+      "name": "succeeds_after_human_confirmation",
+      "input": {
+        "hotel_name": "Alpine Lodge",
+        "check_in_date": "2026-07-10",
+        "nights": 3,
+        "estimated_total_usd": 600.0,
+        "user_confirmed": true
+      },
+      "expected_status": "confirmed"
+    }
+  ]
+}
