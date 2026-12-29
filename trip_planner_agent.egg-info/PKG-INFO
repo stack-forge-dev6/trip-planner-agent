@@ -1,0 +1,12 @@
+Metadata-Version: 2.4
+Name: trip-planner-agent
+Version: 0.1.0
+Summary: Synthetic multi-agent Trip & Budget Planner built with Google ADK
+Requires-Python: >=3.10
+Requires-Dist: google-adk>=1.0.0
+Requires-Dist: pydantic>=2.7.0
+Requires-Dist: opentelemetry-api>=1.25.0
+Requires-Dist: opentelemetry-sdk>=1.25.0
+Requires-Dist: google-cloud-secret-manager>=2.20.0
+Provides-Extra: dev
+Requires-Dist: pytest>=8.0.0; extra == "dev"
