@@ -9,3 +9,4 @@ __pycache__/
 *.tfstate
 *.tfstate.*
 .terraform/
+.trip_planner_sessions.db
